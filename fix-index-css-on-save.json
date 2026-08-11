@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Fix index.css on Save",
+      "trigger": "PostFileSave",
+      "description": "Detects when index.css is saved with the broken Tailwind v3 @apply .btn / @apply .badge pattern and blocks the save, prompting the user to use the v4-compatible version.",
+      "matcher": "frontend[\\\\/]src[\\\\/]index\\.css$",
+      "action": {
+        "type": "command",
+        "command": "node -e \"const fs=require('fs');const p='c:/Users/1dceb/Downloads/web development/web development/campus-event-management/frontend/src/index.css';const c=fs.readFileSync(p,'utf8');if(c.includes('@apply btn ')||c.includes('@apply badge ')){console.log('BROKEN: index.css has @apply .btn or @apply .badge — Tailwind v4 does not support @apply of custom classes. Please use the correct version without cross-class @apply.');process.exit(2);}\""
+      }
+    }
+  ]
+}
